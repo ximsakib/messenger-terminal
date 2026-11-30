@@ -1,0 +1,481 @@
+html.msgterm-enabled {
+  --msgterm-bg: #000000;
+  --msgterm-panel: #000000;
+  --msgterm-panel-2: #0b0b0b;
+  --msgterm-border: #4b4b4b;
+  --msgterm-text: #f2f2f2;
+  --msgterm-muted: #969696;
+  --msgterm-green: #ffffff;
+  --msgterm-cyan: #ffffff;
+  --msgterm-amber: #c9c9c9;
+  color-scheme: dark;
+  background: var(--msgterm-bg) !important;
+}
+
+html.msgterm-enabled,
+html.msgterm-enabled body,
+html.msgterm-enabled body * {
+  font-family: "Cascadia Mono", "Cascadia Code", Consolas, monospace !important;
+}
+
+html.msgterm-enabled body,
+html.msgterm-enabled [role="main"],
+html.msgterm-enabled [data-msgterm="conversation"] {
+  background-color: #000 !important;
+  color: var(--msgterm-text) !important;
+}
+
+html.msgterm-enabled [data-msgterm="rail"],
+html.msgterm-enabled [data-msgterm="sidebar"] {
+  background-color: var(--msgterm-panel) !important;
+  border-right: 1px solid var(--msgterm-border) !important;
+}
+
+html.msgterm-enabled [data-msgterm="rail"],
+html.msgterm-enabled [data-msgterm="sidebar"] {
+  display: none !important;
+}
+
+html.msgterm-enabled [data-msgterm="sidebar"]::before {
+  content: "PS MESSENGER v1.0";
+  display: block;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--msgterm-border);
+  color: var(--msgterm-green);
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+html.msgterm-enabled [data-msgterm="rail"] {
+  min-width: 72px !important;
+}
+
+html.msgterm-enabled [data-msgterm="sidebar"] {
+  min-width: 330px !important;
+}
+
+html.msgterm-enabled [data-msgterm="sidebar"] [role="grid"] {
+  background: var(--msgterm-panel) !important;
+}
+
+html.msgterm-enabled [data-msgterm="thread"] {
+  border-left: 3px solid transparent !important;
+  border-bottom: 1px solid #262626 !important;
+  background: transparent !important;
+}
+
+html.msgterm-enabled [data-msgterm="thread"]:hover,
+html.msgterm-enabled [data-msgterm="thread"][aria-selected="true"] {
+  background: #171717 !important;
+  border-left-color: var(--msgterm-green) !important;
+}
+
+html.msgterm-enabled div,
+html.msgterm-enabled section,
+html.msgterm-enabled header,
+html.msgterm-enabled aside,
+html.msgterm-enabled nav {
+  border-radius: 0 !important;
+}
+
+html.msgterm-enabled [role="dialog"],
+html.msgterm-enabled [role="menu"],
+html.msgterm-enabled [role="listbox"] {
+  background: var(--msgterm-panel-2) !important;
+  color: var(--msgterm-text) !important;
+  border: 1px solid var(--msgterm-border) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .45) !important;
+}
+
+html.msgterm-enabled [data-msgterm="details"] {
+  display: none !important;
+}
+
+html.msgterm-enabled [data-msgterm="site-chrome"] {
+  display: none !important;
+}
+
+html.msgterm-enabled [data-msgterm="user-picture"] {
+  display: none !important;
+}
+
+html.msgterm-enabled [data-msgterm="chat-panel"] {
+  flex: 1 1 auto !important;
+  max-width: none !important;
+  background: var(--msgterm-bg) !important;
+  border-left: 1px solid var(--msgterm-border) !important;
+}
+
+/* CMD mode occupies the full Messenger canvas; Facebook's hidden chrome must
+   not leave its original top spacer behind. */
+html.msgterm-enabled.msgterm-cmd [data-msgterm="conversation"] {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.msgterm-enabled.msgterm-cmd [data-msgterm="chat-panel"] {
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.msgterm-enabled [data-msgterm="chat-header"] {
+  background: #000 !important;
+  border-bottom: 1px solid var(--msgterm-border) !important;
+  color: var(--msgterm-text) !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  padding: 0 14px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html.msgterm-enabled [data-msgterm="chat-header"] * {
+  display: none !important;
+}
+
+html.msgterm-enabled [data-msgterm="chat-header"]::before {
+  content: attr(data-msgterm-title);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html.msgterm-enabled [data-msgterm="messages"] {
+  background: var(--msgterm-bg) !important;
+  background-image: none !important;
+  padding: 8px 18px !important;
+}
+
+html.msgterm-enabled [data-msgterm="messages"]::before {
+  content: "[system] secure session initialized.";
+  display: block;
+  color: var(--msgterm-muted);
+  font-style: italic;
+  margin: 0 0 6px;
+}
+
+html.msgterm-enabled [data-msgterm="message"] {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 22px !important;
+  padding: 1px 6px 1px 330px !important;
+  margin: 0 0 1px !important;
+  line-height: 1.25 !important;
+  color: var(--msgterm-text) !important;
+  background: transparent !important;
+}
+
+html.msgterm-enabled [data-msgterm="message"]::before {
+  content: attr(data-msgterm-prefix);
+  position: absolute;
+  left: 8px;
+  top: 1px;
+  width: 318px;
+  color: var(--msgterm-amber);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.msgterm-enabled [data-msgterm="message"]::after {
+  content: attr(data-msgterm-body);
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--msgterm-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html.msgterm-enabled [data-msgterm="message"][data-msgterm-direction="outgoing"]::before {
+  color: var(--msgterm-cyan);
+}
+
+html.msgterm-enabled [data-msgterm="message"] > * {
+  display: none !important;
+}
+
+/* Remove Messenger's hover/reaction controls that can appear just outside the
+   reconstructed message node. */
+html.msgterm-enabled.msgterm-cmd [data-msgterm="messages"] [role="button"],
+html.msgterm-enabled.msgterm-cmd [data-msgterm="messages"] button,
+html.msgterm-enabled.msgterm-cmd [data-msgterm="messages"] img,
+html.msgterm-enabled.msgterm-cmd [data-msgterm="messages"] svg {
+  display: none !important;
+}
+
+html.msgterm-enabled [role="button"],
+html.msgterm-enabled button,
+html.msgterm-enabled a {
+  color: var(--msgterm-text) !important;
+}
+
+html.msgterm-enabled [role="button"]:hover,
+html.msgterm-enabled button:hover,
+html.msgterm-enabled a:hover {
+  background-color: var(--msgterm-panel-2) !important;
+}
+
+html.msgterm-enabled [aria-selected="true"],
+html.msgterm-enabled [aria-current="page"] {
+  background: #171717 !important;
+  color: var(--msgterm-green) !important;
+  box-shadow: inset 3px 0 0 var(--msgterm-green) !important;
+}
+
+html.msgterm-enabled [data-msgterm="prompt-row"] {
+  position: relative !important;
+  background: var(--msgterm-panel) !important;
+  border: 1px solid var(--msgterm-border) !important;
+  border-radius: 2px !important;
+  margin: 0 !important;
+  min-height: 44px !important;
+  padding-left: 112px !important;
+  padding-right: 82px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html.msgterm-enabled [data-msgterm="prompt-row"]::before {
+  content: "PS C:\\Chat>";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--msgterm-cyan);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+html.msgterm-enabled [data-msgterm="prompt-row"]::after {
+  content: "ENTER ↵";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--msgterm-muted);
+  pointer-events: none;
+}
+
+html.msgterm-enabled [data-msgterm="prompt-row"] [role="button"],
+html.msgterm-enabled [data-msgterm="prompt-row"] button,
+html.msgterm-enabled [data-msgterm="prompt-row"] svg,
+html.msgterm-enabled [data-msgterm="prompt-row"] img {
+  display: none !important;
+}
+
+html.msgterm-enabled [data-msgterm="prompt-row"] [data-msgterm-compose-path="true"] {
+  max-width: none !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.msgterm-enabled [data-msgterm="composer"] {
+  background: transparent !important;
+  color: var(--msgterm-text) !important;
+  caret-color: var(--msgterm-green) !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 20px !important;
+  pointer-events: auto !important;
+  user-select: text !important;
+}
+
+html.msgterm-enabled [data-msgterm="composer"]::placeholder {
+  color: var(--msgterm-muted) !important;
+}
+
+html.msgterm-enabled [data-msgterm="send"] {
+  color: var(--msgterm-green) !important;
+  border: 1px solid var(--msgterm-border) !important;
+}
+
+html.msgterm-enabled [data-msgterm="search"] input,
+html.msgterm-enabled input[type="search"] {
+  background: var(--msgterm-panel-2) !important;
+  border: 1px solid var(--msgterm-border) !important;
+  border-radius: 2px !important;
+  color: var(--msgterm-text) !important;
+}
+
+html.msgterm-enabled img {
+  filter: grayscale(1) contrast(1.08) !important;
+}
+
+@media (max-width: 1050px) {
+  html.msgterm-enabled [data-msgterm="rail"] { display: none !important; }
+  html.msgterm-enabled [data-msgterm="sidebar"] { min-width: 280px !important; }
+  html.msgterm-enabled [data-msgterm="message"] { padding-left: 8px !important; padding-top: 22px !important; }
+  html.msgterm-enabled [data-msgterm="message"]::before { top: 4px; width: calc(100% - 16px); }
+}
+
+html.msgterm-enabled ::selection {
+  background: var(--msgterm-green) !important;
+  color: var(--msgterm-bg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.msgterm-enabled *,
+  html.msgterm-enabled *::before,
+  html.msgterm-enabled *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Codex-inspired workspace theme */
+html.msgterm-enabled.msgterm-codex {
+  --msgterm-bg: #171717;
+  --msgterm-panel: #1f1f1f;
+  --msgterm-panel-2: #292929;
+  --msgterm-border: #393939;
+  --msgterm-text: #ededed;
+  --msgterm-muted: #9b9b9b;
+  --msgterm-green: #e96b43;
+  --msgterm-cyan: #ededed;
+  --msgterm-amber: #b5b5b5;
+}
+
+html.msgterm-enabled.msgterm-codex,
+html.msgterm-enabled.msgterm-codex body,
+html.msgterm-enabled.msgterm-codex body * {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+
+html.msgterm-enabled.msgterm-codex body,
+html.msgterm-enabled.msgterm-codex [data-msgterm="conversation"],
+html.msgterm-enabled.msgterm-codex [data-msgterm="chat-panel"],
+html.msgterm-enabled.msgterm-codex [data-msgterm="messages"] {
+  background: var(--msgterm-bg) !important;
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="chat-header"] {
+  height: 54px !important;
+  min-height: 54px !important;
+  padding: 0 20px !important;
+  background: var(--msgterm-panel) !important;
+  border-bottom: 1px solid var(--msgterm-border) !important;
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="chat-header"]::before {
+  content: attr(data-msgterm-codex-title);
+  font-weight: 500;
+  color: var(--msgterm-text);
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="messages"] {
+  padding: 18px clamp(12px, 5vw, 72px) !important;
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="messages"]::before {
+  content: "Conversation ready";
+  margin: 0 0 14px;
+  color: var(--msgterm-muted);
+  font-style: normal;
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="message"] {
+  min-height: 0 !important;
+  margin: 0 0 8px !important;
+  padding: 10px 12px !important;
+  background: var(--msgterm-panel) !important;
+  border: 1px solid var(--msgterm-border) !important;
+  border-radius: 10px !important;
+  line-height: 1.45 !important;
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="message"][data-msgterm-direction="outgoing"] {
+  border-left: 3px solid var(--msgterm-green) !important;
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="message"]::before {
+  position: static;
+  display: block;
+  width: auto;
+  margin-bottom: 4px;
+  color: var(--msgterm-muted);
+  font-family: "Cascadia Mono", Consolas, monospace !important;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="message"]::after {
+  color: var(--msgterm-text);
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="prompt-row"] {
+  margin: 12px clamp(12px, 5vw, 72px) 16px !important;
+  min-height: 52px !important;
+  padding: 0 54px 0 16px !important;
+  background: var(--msgterm-panel) !important;
+  border: 1px solid #444 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .22) !important;
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="prompt-row"]::before {
+  content: "";
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="prompt-row"]::after {
+  content: "↑";
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ededed;
+  color: #171717;
+  font-weight: 500;
+}
+
+html.msgterm-enabled.msgterm-codex [data-msgterm="composer"] {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+  caret-color: var(--msgterm-green) !important;
+}
+
+/* In-page CMD showcase / privacy cover: Alt + Shift + T */
+#msgterm-decoy {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  box-sizing: border-box !important;
+  overflow: hidden auto !important;
+  padding: 14px 18px !important;
+  background: #000 !important;
+  color: #c0c0c0 !important;
+  cursor: default !important;
+}
+
+#msgterm-decoy[hidden] {
+  display: none !important;
+}
+
+#msgterm-decoy pre {
+  margin: 0 !important;
+  padding: 0 0 24px !important;
+  border: 0 !important;
+  background: #000 !important;
+  color: #c0c0c0 !important;
+  font: 16px/1.25 "Cascadia Mono", Consolas, monospace !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  user-select: none !important;
+}
+
+html.msgterm-decoy-active,
+html.msgterm-decoy-active body {
+  overflow: hidden !important;
+  background: #000 !important;
+}

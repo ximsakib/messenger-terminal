@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messenger Terminal</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>PS MESSENGER</h1>
+    <p class="status">terminal-theme.ps1</p>
+    <label class="toggle">
+      <input id="enabled" type="checkbox">
+      <span>Enable interface theme</span>
+    </label>
+    <label class="theme-label" for="theme">Interface</label>
+    <select id="theme">
+      <option value="codex">Codex</option>
+      <option value="cmd">CMD</option>
+    </select>
+    <p class="hint">In-page CMD showcase: <strong>Alt + Shift + T</strong><br>Press again or Esc to return.</p>
+    <p class="hint">Reload Messenger once after installing.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
